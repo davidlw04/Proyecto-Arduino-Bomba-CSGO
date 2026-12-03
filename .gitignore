@@ -15,3 +15,9 @@ desktop.ini
 # Archivos temporales de editores
 .vscode/
 .idea/
+
+# Vídeos pesados se alojan externamente
+media/videos/*.MOV
+media/videos/*.MP4
+media/videos/*.mov
+media/videos/*.mp4
