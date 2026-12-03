@@ -1,0 +1,17 @@
+# Arduino IDE / compilación
+build/
+*.elf
+*.hex
+*.eep
+*.map
+*.tmp
+*.bak
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos temporales de editores
+.vscode/
+.idea/
