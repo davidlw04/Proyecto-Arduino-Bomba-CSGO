@@ -1,32 +1,33 @@
-# Proyecto Arduino: sistema de cuenta atrás con teclado y audio
-
-> Proyecto electrónico de sobremesa basado en Arduino Uno, creado como maqueta interactiva de cuenta atrás para demostración y aprendizaje.
-
-![Estado del proyecto](https://img.shields.io/badge/estado-prototipo-orange)
-![Plataforma](https://img.shields.io/badge/plataforma-Arduino%20Uno-blue)
-![Licencia](https://img.shields.io/badge/licencia-MIT-green)
+# Proyecto Arduino: Representación del plantado y desactivación de la bomba del videojuego CSGO
 
 ## Descripción
 
-El proyecto utiliza un teclado matricial para introducir un código, una pantalla LCD 16x2 para mostrar la entrada y la cuenta atrás, un DFPlayer Mini para reproducir efectos de audio y un LED para representar visualmente el estado del sistema.
+Proyecto de Arduino UNO que utiliza un interruptor que activa todo el flujo del sistema, con un teclado matricial para introducir un código (para activar la bomba), una pantalla LCD 16x2 que muestra el código introducido y una vez el código introducido es correcto, hay una cuenta atrás hasta la explosión. Por otro lado, se puede desactivar usando el teclado matricial. Además, se implementa un DFPlayer Mini para reproducir efectos de audio con un altavoz 3W 4Ω y un LED rojo que coordina los beeps de la bomba.
 
-**Es una maqueta electrónica de simulación. No contiene explosivos, mecanismos pirotécnicos ni sistemas de activación reales.** Debe utilizarse únicamente como proyecto educativo/de exhibición.
+**⚠️ ATENCIÓN ⚠️**
+
+**Es una maqueta electrónica de simulación. No contiene explosivos, mecanismos pirotécnicos ni sistemas de activación reales.** Se trata únicamente de un proyecto educativo/de exhibición.
 
 ## Funcionalidades
 
+- Interruptor para activar toda la secuencia del sistema.
+- Reproducción de audio mediante DFPlayer Mini.
 - Introducción de un código mediante teclado 3x4.
 - Borrado de caracteres con `*`.
 - Inicio automático de la secuencia al introducir el código correcto.
-- Reproducción de audio mediante DFPlayer Mini.
-- Cuenta atrás de 40 segundos.
-- Animación de un asterisco en la segunda línea del LCD.
-- LED con parpadeo progresivo y encendido fijo al final de la cuenta atrás.
-- Opción de desactivación con `#`, con una ventana de 15 segundos.
+- Cuenta atrás de la bomba con beeps sincronizados progresivos con un LED.
+- Animación de un asterisco en movimiento en la segunda línea del LCD.
+- Opción de desactivación usando la tecla `#`.
 - Reproducción de sonidos distintos para plantado, cuenta atrás, desactivación y desactivado.
 
 ## Hardware
 
-| Componente | Uso |
+| Componentes | Utilidad | Imagen | Enlace |
+| --- | --- | --- | --- |
+| Arduino UNO | Control principal de todo el sistema | [(media/ArduinoUNO.jpg)](url/del/repositorio/imagen.png) | asdasda |
+| Teclado matricial 3x4 | Dato 2B | Dato 3B | asdasda |
+
+| Componentes | Imagen |
 |---|---|
 | Arduino Uno | Control principal |
 | Teclado matricial 3x4 | Entrada del código |
