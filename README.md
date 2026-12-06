@@ -137,11 +137,11 @@ El esquema definitivo se añadirá en `docs/circuito/`. Consulta [docs/CIRCUITO.
 
 ## Créditos
 
-Proyecto realizado por **[Tu nombre o alias]**.
+Proyecto realizado por **davidlw04**.
 
-- Autor: [Tu nombre]
-- Fecha: [Mes y año]
-- Repositorio: [URL del repositorio]
+- Autor: David Lorente Wagner
+- Fecha: 01/08/2004
+- Repositorio: [Proyecto Arduino CSGO](https://github.com/davidlw04/Proyecto-Arduino-Bomba-CSGO)
 
 ## Licencia
 
