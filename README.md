@@ -86,12 +86,6 @@ El proyecto utiliza estas librerías de Arduino (confirma los nombres exactos de
 - `SoftwareSerial` (incluida con el entorno Arduino)
 - `DFRobotDFPlayerMini`
 
-## Vídeos y fotografías
-
-Guarda tus vídeos en `media/videos/` y las fotografías en `media/fotos/`. Después, añade sus enlaces en [docs/MULTIMEDIA.md](docs/MULTIMEDIA.md).
-
-Para vídeos pesados, es preferible subirlos a YouTube, Vimeo o GitHub Releases y enlazarlos desde el repositorio, en lugar de guardar archivos enormes directamente en Git.
-
 ## Montaje y puesta en marcha
 
 1. Monta el circuito siguiendo la tabla de conexiones y el esquema de pines.
@@ -103,13 +97,19 @@ Para vídeos pesados, es preferible subirlos a YouTube, Vimeo o GitHub Releases 
 7. Pulsa el interruptor para que se encienda la LCD y todo el sistema.
 8. Introduce el código `7355605` con el teclado matricial para activar la bomba.
 9. Contempla los efectos y sonidos del circuito y mantén la tecla `#` para desactivar.
+10. Usa el interruptor para desactivar toda la secuencia del sistema.
 
 ## Seguridad
 
-- Utiliza únicamente LED, pantalla y audio como efectos de simulación.
+- Utiliza **únicamente** los componentes indicados en la documentación y audio como efectos de simulación.
 - No conectes el proyecto a detonadores, cargas pirotécnicas, explosivos ni mecanismos peligrosos.
 - No lo presentes ni lo utilices en espacios públicos de una forma que pueda confundirse con un artefacto real.
 - Desconecta la alimentación antes de modificar el cableado.
+
+## Videos y muestra del funcionamiento
+
+- Secuencia de efectos de explosión de la bomba: 
+- Secuencia de efectos de activación y desactivación de la bomba: 
 
 ## Créditos
 
