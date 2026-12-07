@@ -52,52 +52,28 @@ Proyecto de Arduino UNO que utiliza un interruptor que activa todo el flujo del 
 | LCD SCL | A5 |
 | LCD alimentación | 5V y GND |
 
-La dirección I2C configurada inicialmente para la pantalla es `0x27`. Confirma la dirección de tu módulo antes de montar el circuito definitivo.
-
 ## Audio
 
-Coloca los archivos en la microSD del DFPlayer Mini y comprueba que los números coinciden con los que utiliza el sketch.
+## Librerías
 
-| Pista | Momento | Volumen configurado |
-|---:|---|---:|
-| 1 | Sonido de inicio/plantado | 20 |
-| 8 | Pitidos, explosión y voz final | 25 |
-| 3 | Sonido al iniciar la desactivación | 15 |
-| 4 | Sonido al completar la desactivación | 15 |
-
-> Comprueba el formato, la nomenclatura y la estructura de la microSD con la versión concreta de tu sketch y del módulo DFPlayer.
-
-## Código
-
-El sketch que funciona debe guardarse en:
-
-```text
-firmware/arduino-cuenta-atras/arduino-cuenta-atras.ino
-```
-
-No se incluye aquí una versión inventada del firmware: copia en esa ruta tu código probado, sin cambiar sus pines, tiempos ni volúmenes.
-
-### Librerías
-
-El proyecto utiliza estas librerías de Arduino (confirma los nombres exactos de las instaladas en tu IDE):
+El proyecto utiliza estas librerías de Arduino:
 
 - `Keypad`
 - `LiquidCrystal_I2C`
-- `SoftwareSerial` (incluida con el entorno Arduino)
+- `SoftwareSerial`
 - `DFRobotDFPlayerMini`
 
 ## Montaje y puesta en marcha
 
-1. Monta el circuito siguiendo la tabla de conexiones y el esquema de pines.
+1. Monta el circuito usando el hardware descrito, siguiendo la tabla de pines y el esquema del circuito.
 2. Introduce en la microSD los audios correspondientes de la carpeta [audio](audio).
-3. Abre el sketch desde `firmware/arduino-cuenta-atras/` en Arduino IDE...
+3. Abre el sketch desde [`firmware/ProyectoBombaCSGO/`](firmware) en Arduino IDE.
 4. Instala las [librerías](#librerías) necesarias.
-5. Comprueba la dirección I2C del LCD y revisa las conexiones serie del DFPlayer.
-6. Carga el programa y espera a que se suba.
-7. Pulsa el interruptor para que se encienda la LCD y todo el sistema.
-8. Introduce el código `7355605` con el teclado matricial para activar la bomba.
-9. Contempla los efectos y sonidos del circuito y mantén la tecla `#` para desactivar.
-10. Usa el interruptor para desactivar toda la secuencia del sistema.
+5. Carga el programa y espera a que se suba.
+6. Pulsa el interruptor para que se encienda la LCD y todo el sistema.
+7. Introduce el código `7355605` con el teclado matricial para activar la bomba.
+8. Contempla los efectos y sonidos del circuito y mantén la tecla `#` para desactivar.
+9. Usa el interruptor para desactivar toda la secuencia del sistema.
 
 ## Seguridad
 
