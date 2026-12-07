@@ -92,41 +92,17 @@ Guarda tus vídeos en `media/videos/` y las fotografías en `media/fotos/`. Desp
 
 Para vídeos pesados, es preferible subirlos a YouTube, Vimeo o GitHub Releases y enlazarlos desde el repositorio, en lugar de guardar archivos enormes directamente en Git.
 
-## Esquema del circuito
-
-El esquema definitivo se añadirá en `docs/circuito/`. Consulta [docs/CIRCUITO.md](docs/CIRCUITO.md) para ver cómo documentarlo y enlazar la simulación.
-
-## Estructura del repositorio
-
-```text
-.
-├── README.md
-├── LICENSE
-├── .gitignore
-├── firmware/
-│   └── arduino-cuenta-atras/
-│       └── arduino-cuenta-atras.ino
-├── docs/
-│   ├── ARQUITECTURA.md
-│   ├── COMPONENTES.md
-│   ├── CONEXIONES.md
-│   ├── FUNCIONAMIENTO.md
-│   ├── CIRCUITO.md
-│   ├── MULTIMEDIA.md
-│   └── imagenes/
-└── media/
-    ├── fotos/
-    └── videos/
-```
-
 ## Montaje y puesta en marcha
 
-1. Monta el circuito siguiendo la tabla de conexiones y el esquema definitivo.
-2. Prepara la microSD con los audios correspondientes.
-3. Abre el sketch desde `firmware/arduino-cuenta-atras/` en Arduino IDE.
-4. Instala las librerías necesarias.
+1. Monta el circuito siguiendo la tabla de conexiones y el esquema de pines.
+2. Introduce en la microSD los audios correspondientes de la carpeta [audio](audio).
+3. Abre el sketch desde `firmware/arduino-cuenta-atras/` en Arduino IDE...
+4. Instala las [librerías](#librerías) necesarias.
 5. Comprueba la dirección I2C del LCD y revisa las conexiones serie del DFPlayer.
-6. Carga el programa y prueba cada estado del sistema.
+6. Carga el programa y espera a que se suba.
+7. Pulsa el interruptor para que se encienda la LCD y todo el sistema.
+8. Introduce el código `7355605` con el teclado matricial para activar la bomba.
+9. Contempla los efectos y sonidos del circuito y mantén la tecla `#` para desactivar.
 
 ## Seguridad
 
