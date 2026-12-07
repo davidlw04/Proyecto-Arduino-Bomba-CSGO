@@ -24,7 +24,7 @@ Proyecto de Arduino UNO que utiliza un interruptor que activa todo el flujo del 
 
 | Componentes | Utilidad | Imagen | Enlace |
 | --- | --- | --- | --- |
-| Arduino UNO | Control principal de todo el sistema | [(media/ArduinoUNO.jpg)](url/del/repositorio/imagen.png) | asdasda |
+| Arduino UNO | Control principal de todo el sistema | ![Arduino UNO](media/images/ArduinoUNO.jpg) | asdasda |
 | Teclado matricial 3x4 | Dato 2B | Dato 3B | asdasda |
 
 | Componentes | Imagen |
