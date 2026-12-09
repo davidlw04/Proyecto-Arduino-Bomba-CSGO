@@ -54,6 +54,15 @@ Proyecto de Arduino UNO que utiliza un interruptor que activa todo el flujo del 
 
 ## Audio
 
+Como se menciona previamente en el apartado de [hardware](#hardware), es necesario una tarjeta microSD para poder introducirla en el DFPlayer mini y que este pueda reproducir los sonidos mediante el altavoz 3W 4Ω. Por lo tanto, es necesario crear una estructura de carpetas dentro de la microSD con los audios correspondientes, para que así funcionen correctamente los sonidos según la configuración establecida.
+
+Consulta [audio](./media/audio) para incorporar las 2 carpetas dentro de la microSD:
+
+- `mp3`, donde van a estar todos los sonidos y efectos del sistema.
+- `ADVERT`, donde va a estar el sonido de desactivación de la bomba, esta carpeta se utiliza como configuración para no interrumpir otros sonidos y así reproducirlos en segundo plano.
+
+Es importante que tanto las carpetas como los audios tengan exactamente los mismos nombres que en el repositorio, para ello, se recomienda copiar y pegar directamente las carpetas a la microSD.
+
 ## Librerías
 
 El proyecto utiliza estas librerías de Arduino:
