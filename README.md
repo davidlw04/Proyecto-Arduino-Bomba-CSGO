@@ -28,20 +28,24 @@ Proyecto de Arduino UNO que utiliza un interruptor que activa todo el flujo del 
 | [Teclado matricial 3x4]() | Teclado matricial para poder escribir el código en la pantalla LCD1602 I2C y así activar la bomba. Además sirve para poder desactivarla y poder borrar caracteres en la pantalla | ![Keypad4x3](media/images/keypad4x3.jpg) |
 | [Pantalla LCD1602 I2C](https://www.electrohobby.es/display/424-kit-lcd-i2c-soldado.html) | Muestra los caracteres introducidos por el teclado matricial 4x3. También muestra una animación cuando la bomba está activa, cuando se está desactivando y ha sido desactivada | ![LCD1602IIC](media/images/LCD1602IIC.avif) |
 | [DFPlayer Mini](https://www.electrohobby.es/reproduccion/218-mp3-dfplayer.html) | Módulo reproductor de audio encargado de almacenar sonidos en una tarjeta microSD | ![DFPlayerMini](media/images/DFPlayerMini.avif) |
-| [Tarjeta MicroSD 2GB](https://www.amazon.es/Cloudisk-Paquete-tarjetas-memoria-unidades/dp/B08L8T86TS/ref=asc_df_B08L8T86TS?mcid=c55e80ba58f1393283e2bce591c6933c&tag=googshopes-21&linkCode=df0&hvadid=699690028227&hvpos=&hvnetw=g&hvrand=13897701645720064580&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9049001&hvtargid=pla-1188432693359&hvcampaign=21292457274&psc=1&hvocijid=13897701645720064580-B08L8T86TS-&hvexpln=0) | Memoria flash portátil muy compacta que permite almacenar archivos digitales, como audios mp3 | [microSDcard2GB](media/images/microSDcard2GB.jpg) |
+| [Tarjeta MicroSD 2GB](https://www.amazon.es/Cloudisk-Paquete-tarjetas-memoria-unidades/dp/B08L8T86TS/ref=asc_df_B08L8T86TS?mcid=c55e80ba58f1393283e2bce591c6933c&tag=googshopes-21&linkCode=df0&hvadid=699690028227&hvpos=&hvnetw=g&hvrand=13897701645720064580&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9049001&hvtargid=pla-1188432693359&hvcampaign=21292457274&psc=1&hvocijid=13897701645720064580-B08L8T86TS-&hvexpln=0) | Memoria flash portátil muy compacta que permite almacenar archivos digitales, como audios mp3 | ![microSDcard2GB](media/images/microSDcard2GB.jpg) |
 | [Altavoz 3W 4Ω](https://www.electrohobby.es/sonido/306-altavoz-3w-28mm.html) | Altavoz encargado de reproducir sonidos almacenados en la tarjeta microSD incorporada al DFPlayer Mini | ![3W4OhmSpeaker](media/images/3W4OhmSpeaker.jpg) |
 | [Protoboard](https://www.electrohobby.es/protoboard/148-protoboard-400-pin-mb-small.html) | Placa con orificios interconectados para poder montar todo el circuito | ![Protoboard](media/images/Protoboard.avif) |
+| [LED Rojo](https://www.electrohobby.es/diodo-led/227-led-rojo.html) | Se va a emplear un LED de color rojo para mostrar de manera visual con pulsos de luz los "beeps" de la bomba | ![LED Rojo](media/images/RedLED) |
+| [Resistencia 1kΩ](https://www.electrohobby.es/resistencia-fija/612-resistencia-1k.html) | Se va a emplear una resistencia de 1kΩ para evitar que el LED rojo  | ![Resistencia 1kΩ](media/images/1kohmResistance) |
 | [Cables Dupont Macho-Hembra](https://www.electrohobby.es/cables-dupont/627-cable-dupont-20cm-m-h.html) | Caables de conexión Macho-Hembra para conectar la pantalla LCD1602 I2C al circuito | ![DupontWireMH](media/images/DupontWireMH.jfif) |
 | [Cables Dupont Macho-Macho](https://www.electrohobby.es/cables-dupont/628-cable-dupont-20cm-m-m.html) | Cables de conexión Macho-Macho para conectar todos los componentes al Arduino UNO y Protoboard | ![DupontWireMM](media/images/DupontWireMM.jpg) |
 
 ## Esquema de pines del teclado matricial y el DFPlayer Mini
 
-Las siguientes imágenes muestran la distribución de pines (pinout) del teclado matricial 4x3 y del DFPlayer Mini para facilitar su conexión en el circuito. Más adelante se detalla a qué pines del Arduino UNO corresponde cada conexión.
+Las siguientes imágenes muestran la **distribución de pines** (pinout) del teclado matricial 4x3 y del DFPlayer Mini para facilitar su conexión en el circuito. Más adelante se detalla a qué pines del Arduino UNO corresponde cada conexión.
 
-Aquí se muestra el pinout del teclado matricial 4x3
+Esta imagen muestra el pinout del teclado matricial 4x3
+
 ![Distribucion de Pines Teclado Matricial 4x3](media/images/DFPlayerMini-datasheet.jfif)
 
-Aquí se muestra el pinout del DFPlayer Mini
+Esta imagen muestra el pinout del DFPlayer Mini
+
 ![Distribución de Pines DFPlayer Mini](media/images/keypad4x3-datasheet.jfif)
 
 ## Conexiones
