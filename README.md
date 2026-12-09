@@ -22,10 +22,16 @@ Proyecto de Arduino UNO que utiliza un interruptor que activa todo el flujo del 
 
 ## Hardware
 
-| Componentes | Utilidad | Imagen | Enlace |
-| --- | --- | --- | --- |
-| Arduino UNO | Control principal de todo el sistema | ![Arduino UNO](media/images/ArduinoUNO.jpg) | asdasda |
-| Teclado matricial 3x4 | Dato 2B | Dato 3B | asdasda |
+| Componentes | Utilidad | Imagen |
+| --- | --- | --- |
+| [Arduino UNO](https://www.amazon.es/Arduino-UNO-A000066-microcontrolador-ATmega328/dp/B008GRTSV6/ref=asc_df_B008GRTSV6?mcid=b2187d9a0a6839ab95a95c3403f3728a&tag=googshopes-21&linkCode=df0&hvadid=699763564555&hvpos=&hvnetw=g&hvrand=8799714749565131249&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9049001&hvtargid=pla-457497319401&hvcampaign=21292457262&psc=1&hvocijid=8799714749565131249-B008GRTSV6-&hvexpln=0) | Control principal de todo el sistema | ![Arduino UNO](media/images/ArduinoUNO.jpg) |
+| Teclado matricial 3x4 | Descripcion | ![Keypad4x3](media/images/keypad4x3.jpg) |
+| Pantalla LCD1602 I2C | Descripcion | ![LCD1602IIC](media/images/LCD1602IIC.avif) |
+| DFPlayer Mini | Descripcion | ![DFPlayerMini](media/images/DFPlayerMini.avif) |
+| Altavoz 3W 4Ω | Descripcion | ![3W4OhmSpeaker](media/images/3W4OhmSpeaker.jpg) |
+| Protoboard | Descripcion | ![Protoboard](media/images/Protoboard.avif) |
+| Cables Dupont Macho-Hembra | Descripcion | ![DupontWireMH](media/images/DupontWireMH.jfif) |
+| Cables Dupont Macho-Macho | Descripcion | ![DupontWireMM](media/images/DupontWireMM.jpg) |
 
 | Componentes | Imagen |
 |---|---|
