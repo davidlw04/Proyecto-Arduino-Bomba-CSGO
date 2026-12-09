@@ -34,16 +34,15 @@ Proyecto de Arduino UNO que utiliza un interruptor que activa todo el flujo del 
 | [Cables Dupont Macho-Hembra](https://www.electrohobby.es/cables-dupont/627-cable-dupont-20cm-m-h.html) | Caables de conexión Macho-Hembra para conectar la pantalla LCD1602 I2C al circuito | ![DupontWireMH](media/images/DupontWireMH.jfif) |
 | [Cables Dupont Macho-Macho](https://www.electrohobby.es/cables-dupont/628-cable-dupont-20cm-m-m.html) | Cables de conexión Macho-Macho para conectar todos los componentes al Arduino UNO y Protoboard | ![DupontWireMM](media/images/DupontWireMM.jpg) |
 
-| Componentes | Imagen |
-|---|---|
-| Arduino Uno | Control principal |
-| Teclado matricial 3x4 | Entrada del código |
-| LCD 1602 I2C | Visualización |
-| DFPlayer Mini | Reproducción de audio desde microSD |
-| Altavoz | Salida de audio |
-| LED rojo | Indicador visual |
-| Interruptor | Encendido/entrada de estado |
-| Resistencias y cableado | Conexiones y protección |
+## Esquema de pines del teclado matricial y el DFPlayer Mini
+
+Las siguientes imágenes muestran la distribución de pines (pinout) del teclado matricial 4x3 y del DFPlayer Mini para facilitar su conexión en el circuito. Más adelante se detalla a qué pines del Arduino UNO corresponde cada conexión.
+
+Aquí se muestra el pinout del teclado matricial 4x3
+![Distribucion de Pines Teclado Matricial 4x3](media/images/DFPlayerMini-datasheet.jfif)
+
+Aquí se muestra el pinout del DFPlayer Mini
+![Distribución de Pines DFPlayer Mini](media/images/keypad4x3-datasheet.jfif)
 
 ## Conexiones
 
