@@ -52,17 +52,25 @@ Esta imagen muestra el pinout del DFPlayer Mini
 
 FALTA POR HACER
 
-| Elemento | Pin Arduino Uno |
-|---|---|
-| DFPlayer TX | D3 (RX de SoftwareSerial) |
-| DFPlayer RX | D2 (TX de SoftwareSerial) |
-| LED rojo | D4 |
-| Teclado filas R1–R4 | D5, D6, D7, D8 |
-| Teclado columnas C1–C3 | D9, D10, D11 |
-| Interruptor | D12 y GND (`INPUT_PULLUP`) |
-| LCD SDA | A4 |
-| LCD SCL | A5 |
-| LCD alimentación | 5V y GND |
+| Componente | Pin del componente | Pin Arduino Uno |
+| :---: | :---: | :---: |
+| DFPlayer Mini | RX | D2 |
+| DFPlayer Mini | TX | D3 |
+| DFPlayer Mini | VCC | 5V |
+| DFPlayer Mini | GND | GND |
+| LED rojo | Ánodo (+) | D4 |
+| LED rojo | Cátodo (-) | GND |
+| Keypad 4×3 | Pin 2 (Fila 1) | D5 |
+| Keypad 4×3 | Pin 7 (Fila 2) | D6 |
+| Keypad 4×3 | Pin 6 (Fila 3) | D7 |
+| Keypad 4×3 | Pin 4 (Fila 4) | D8 |
+| Keypad 4×3 | Pin 3 (Columna 1) | D9 |
+| Keypad 4×3 | Pin 1 (Columna 2) | D10 |
+| Keypad 4×3 | Pin 5 (Columna 3) | D11 |
+| Interruptor | Terminal 1 | D12 |
+| Interruptor | Terminal 2 | GND |
+
+IMPORTANTE. Conecta
 
 ## Audio
 
