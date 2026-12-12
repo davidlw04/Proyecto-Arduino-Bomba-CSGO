@@ -32,25 +32,23 @@ Proyecto de Arduino UNO que utiliza un interruptor que activa todo el flujo del 
 | [Altavoz 3W 4Ω](https://www.electrohobby.es/sonido/306-altavoz-3w-28mm.html) | Altavoz encargado de reproducir sonidos almacenados en la tarjeta microSD incorporada al DFPlayer Mini | ![3W4OhmSpeaker](media/images/3W4OhmSpeaker.jpg) |
 | [Protoboard](https://www.electrohobby.es/protoboard/148-protoboard-400-pin-mb-small.html) | Placa con orificios interconectados para poder montar todo el circuito | ![Protoboard](media/images/Protoboard.avif) |
 | [LED Rojo](https://www.electrohobby.es/diodo-led/227-led-rojo.html) | Se va a emplear un LED de color rojo para mostrar de manera visual con pulsos de luz los "beeps" de la bomba | ![LED Rojo](media/images/redLED.webp) |
-| [Resistencia 1kΩ](https://www.electrohobby.es/resistencia-fija/612-resistencia-1k.html) | Se va a emplear una resistencia de 1kΩ para evitar que el LED rojo se queme | ![Resistencia 1kΩ](media/images/1kohmResistance.jfif) |
-| [Cables Dupont Macho-Hembra](https://www.electrohobby.es/cables-dupont/627-cable-dupont-20cm-m-h.html) | Caables de conexión Macho-Hembra para conectar la pantalla LCD1602 I2C al circuito | ![DupontWireMH](media/images/DupontWireMH.jfif) |
+| [Resistencia 1kΩ](https://www.electrohobby.es/resistencia-fija/612-resistencia-1k.html) | Se van a emplear dos resistencias de 1kΩ, una para evitar que el LED rojo se queme, y otra para RX del DFPlayer Mini | ![Resistencia 1kΩ](media/images/1kohmResistance.jfif) |
+| [Cables Dupont Macho-Hembra](https://www.electrohobby.es/cables-dupont/627-cable-dupont-20cm-m-h.html) | Cables de conexión Macho-Hembra para conectar la pantalla LCD1602 I2C al circuito | ![DupontWireMH](media/images/DupontWireMH.jfif) |
 | [Cables Dupont Macho-Macho](https://www.electrohobby.es/cables-dupont/628-cable-dupont-20cm-m-m.html) | Cables de conexión Macho-Macho para conectar todos los componentes al Arduino UNO y Protoboard | ![DupontWireMM](media/images/DupontWireMM.jpg) |
 
 ## Esquema de pines del teclado matricial y el DFPlayer Mini
 
 Las siguientes imágenes muestran la **distribución de pines** (pinout) del teclado matricial 4x3 y del DFPlayer Mini para facilitar su conexión en el circuito. Más adelante se detalla a qué pines del Arduino UNO corresponde cada conexión.
 
-Esta imagen muestra el pinout del teclado matricial 4x3
+Esta imagen muestra el pinout del DFPlayer Mini
 
 ![Distribucion de Pines Teclado Matricial 4x3](media/images/DFPlayerMini-datasheet.jfif)
 
-Esta imagen muestra el pinout del DFPlayer Mini
+Esta imagen muestra el pinout del teclado matricial 4x3
 
 ![Distribución de Pines DFPlayer Mini](media/images/keypad4x3-datasheet.jfif)
 
 ## Conexiones
-
-FALTA POR HACER
 
 | Componente | Pin del componente | Pin Arduino Uno |
 | :---: | :---: | :---: |
@@ -69,8 +67,18 @@ FALTA POR HACER
 | Keypad 4×3 | Pin 5 (Columna 3) | D11 |
 | Interruptor | Terminal 1 | D12 |
 | Interruptor | Terminal 2 | GND |
+| Pantalla LCD1602 | SDA | A4 |
+| Pantalla LCD1602 | SCL | A5 |
+| Pantalla LCD1602 | VCC | 5V |
+| Pantalla LCD1602 | GND | GND |
+| Altavoz 3W 4Ω | Positivo (+) | SPK_1 (DFPlayer Mini) |
+| Altavoz 3W 4Ω | Negativo (-) | SPK_2 (DFPlayer Mini) |
 
-IMPORTANTE. Conecta
+**IMPORTANTE**. Conecta las resistencias al RX del DFPlayer Mini y el LED rojo en serie para proteger ambas entradas.
+
+## Esquema del circuito
+
+INSERTAR IMAGEN DEL CIRCUITO
 
 ## Audio
 
