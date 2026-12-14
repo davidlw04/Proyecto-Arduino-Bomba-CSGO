@@ -20,7 +20,7 @@ Proyecto de Arduino UNO que utiliza un interruptor que activa todo el flujo del 
 - Opción de desactivación usando la tecla `#`.
 - Reproducción de sonidos distintos para plantado, cuenta atrás, desactivación y desactivado.
 
-## Hardware
+## Hardware utilizado
 
 | Componentes | Utilidad | Imagen |
 | :---: | :---: | :---: |
@@ -88,7 +88,7 @@ De manera complementaria, se ha incluido el archivo `csgo-bomb-schematic.dev` en
 
 ## Audio
 
-Como se menciona previamente en el apartado de [hardware](#hardware), es necesario una tarjeta microSD para poder introducirla en el DFPlayer mini y que este pueda reproducir los sonidos mediante el altavoz 3W 4Ω. Por lo tanto, es necesario crear una estructura de carpetas dentro de la microSD con los audios correspondientes, para que así funcionen correctamente los sonidos según la configuración establecida.
+Como se menciona previamente en el apartado de [hardware utilizado](#hardware-utilizado), es necesario una tarjeta microSD para poder introducirla en el DFPlayer mini y que este pueda reproducir los sonidos mediante el altavoz 3W 4Ω. Por lo tanto, es necesario crear una estructura de carpetas dentro de la microSD con los audios correspondientes, para que así funcionen correctamente los sonidos según la configuración establecida.
 
 Consulta [audio](media/audio) para incorporar las 2 carpetas dentro de la microSD:
 
@@ -136,7 +136,7 @@ El proyecto utiliza estas librerías de Arduino:
 Proyecto realizado por **davidlw04**.
 
 - Autor: David Lorente Wagner
-- Fecha: 09/12/2026
+- Fecha: 14/12/2026
 - Repositorio: [Proyecto Arduino CSGO](https://github.com/davidlw04/Proyecto-Arduino-Bomba-CSGO)
 
 ## Licencia
