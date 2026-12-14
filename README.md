@@ -128,8 +128,8 @@ El proyecto utiliza estas librerías de Arduino:
 
 ## Videos y muestra del funcionamiento
 
-- Secuencia de efectos de explosión de la bomba: [Ver video en Youtube]
-- Secuencia de efectos de activación y desactivación de la bomba: [Ver video en Youtube]
+- Secuencia de efectos de activación y explosión de la bomba: [Ver video en Youtube](https://www.youtube.com/watch?v=pqdBYsRfbCk)
+- Secuencia de efectos de activación y desactivación de la bomba: [Ver video en Youtube](https://www.youtube.com/watch?v=r9AWvnhfwsU)
 
 ## Créditos
 
