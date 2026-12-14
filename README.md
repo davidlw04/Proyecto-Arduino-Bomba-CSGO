@@ -78,7 +78,13 @@ Esta imagen muestra el pinout del teclado matricial 4x3
 
 ## Esquema del circuito
 
-![Esquema del Circuito](media/iamges/EsquemaCircuito)
+El esquema del circuito se ha realizado en [Design Electronics](https://rorretbolt.github.io/designElectronics/) y se han empleado componentes personalizados que no están incluidos en esta herramienta. En la carpeta [parts](hardware/parts) se encuentran los 3 componentes con extensión `.fzpz`.
+
+En la siguiente imagen se muestra el esquema completo del circuito con todas sus conexiones mencionadas previamente en [conexiones](#conexiones).
+
+![Esquema del Circuito](hardware/csgo-bomb-schematic.png)
+
+De manera complementaria, se ha incluido el archivo `csgo-bomb-schematic.dev` en la carpeta [hardware](hardware) para poder cargar el circuito en la herramienta utilizada y editarla como se desee.
 
 ## Audio
 
@@ -102,7 +108,7 @@ El proyecto utiliza estas librerías de Arduino:
 
 ## Montaje y puesta en marcha
 
-1. Monta el circuito usando el hardware descrito, siguiendo la tabla de pines y el [esquema del circuito](#esquema-del-circuito).
+1. Monta el circuito usando el hardware descrito, siguiendo la [tabla de pines](#conexiones) y el [esquema del circuito](#esquema-del-circuito).
 2. Introduce en la microSD los audios correspondientes de la carpeta [audio](audio).
 3. Abre el sketch desde [`firmware/ProyectoBombaCSGO`](firmware) en Arduino IDE.
 4. Instala las [librerías](#librerías) necesarias.
