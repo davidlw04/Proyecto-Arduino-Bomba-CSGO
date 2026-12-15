@@ -109,12 +109,12 @@ El proyecto utiliza estas librerías de Arduino:
 ## Montaje y puesta en marcha
 
 1. Monta el circuito usando el hardware descrito, siguiendo la [tabla de pines](#conexiones) y el [esquema del circuito](#esquema-del-circuito).
-2. Introduce en la microSD los audios correspondientes de la carpeta [audio](audio).
+2. Introduce en la microSD los audios correspondientes de la carpeta [audio](media/audio).
 3. Abre el sketch desde [`firmware/ProyectoBombaCSGO`](firmware) en Arduino IDE.
 4. Instala las [librerías](#librerías) necesarias.
 5. Carga el programa y espera a que se suba.
 6. Pulsa el interruptor para que se encienda la LCD y todo el sistema.
-7. Introduce el código `7355605` con el teclado matricial para activar la bomba.
+7. Introduce el código `7355608` con el teclado matricial para activar la bomba.
 8. Observa los efectos visuales y escucha los sonidos del circuito.
 9. Para desactivar la bomba, mantén la tecla `#`.
 10. Usa el interruptor para desactivar toda la secuencia del sistema.
