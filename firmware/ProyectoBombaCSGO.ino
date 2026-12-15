@@ -1,25 +1,21 @@
+// Librerias utilizadas
+
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 #include <Keypad.h>
 #include <SoftwareSerial.h>
 #include <DFRobotDFPlayerMini.h>
 
-// --------------------------------
-// COMPONENTES
-// --------------------------------
-
+// Componentes independientes (led rojo e interruptor)
 #define LED_ROJO 4
-#define INTERRUPTOR 12  // interruptor entre el pin 12 y GND (encendido = conectado a GND)
+#define INTERRUPTOR 12
 
 SoftwareSerial mp3Serial(3, 2);  // RX, TX
 DFRobotDFPlayerMini player;
 
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 
-// --------------------------------
-// TECLADO 3x4
-// --------------------------------
-
+// Inicialización del teclado 3x4
 const byte FILAS = 4;
 const byte COLUMNAS = 3;
 
@@ -40,50 +36,40 @@ Keypad teclado = Keypad(
   FILAS,
   COLUMNAS);
 
-// --------------------------------
-// CONFIGURACION
-// --------------------------------
-
+// Configuración general
 const byte LONGITUD_CODIGO = 7;
 const char CODIGO[] = "7355608";
 
-const char TECLA_DESACTIVAR = '#';  // hay que mantenerla pulsada
+const char TECLA_DESACTIVAR = '#';  // Se debe mantener pulsada
 
-// Pistas normales en la SD: /mp3/0001.mp3, 0004, 0007, 0008
-const int SND_INTERRUPTOR = 1;          // suena al encender el interruptor
-const int SND_SECUENCIA = 8;            // bomb has been planted -> beeps -> explosion
-const int SND_DESACTIVADA = 4;          // suena al completar la desactivacion
-const int SND_VICTORIADESACTIVADA = 7;  // ct wins
+// Pistas normales de la microSD: /mp3/0001.mp3, 0004, 0007, 0008
+const int SND_INTERRUPTOR = 1; // Suena al encender el interruptor
+const int SND_SECUENCIA = 8; // Suena al plantar la bomba (secuencia: "bomb has been planted" -> pitidos -> explosión)
+const int SND_DESACTIVADA = 4; // Suena al completar la desactivacion
+const int SND_VICTORIADESACTIVADA = 7; // Suena cuando ganan los ct
 
 // Pista de la carpeta /ADVERT en la SD: /ADVERT/0003.mp3
-const int SND_DESACTIVANDO = 3;  // suena mientras se mantiene la tecla
+const int SND_DESACTIVANDO = 3;  // Suena mientras se mantiene la tecla
 
-// ---- VOLUMENES ----
-// El volumen se ajusta POR ADELANTADO (cuando no importa el retraso) para que
-// en los momentos criticos solo se mande el comando de reproducir.
+// Volúmenes
 const byte VOL_INTERRUPTOR = 20;
 const byte VOL_SECUENCIA = 25;  // tambien el de la pista de desactivando
 const byte VOL_FINAL = 15;
 
-// ---- SINCRONIZACION (ms) ----
-const long LATENCIA_AUDIO = 200;     // desde que se manda play hasta que se oye (sube si LED/pantalla van ANTES que el sonido)
-const long LATENCIA_REANUDAR = 0;    // al soltar # : lo que tarda el audio 8 en volver a oirse (sube si tras soltar el LED va ANTES que el sonido)
-const long AJUSTE_LED = 0;           // >0 el LED va mas tarde, <0 va mas pronto
+// Sincronización (en ms)
+const long LATENCIA_AUDIO = 200; // Desde que se manda play hasta que se oye (sube si LED/pantalla van ANTES que el sonido)
+const long LATENCIA_REANUDAR = 0; // Al soltar # : lo que tarda el audio 8 en volver a oirse (sube si tras soltar el LED va ANTES que el sonido)
+const long AJUSTE_LED = 0; // >0 el LED va mas tarde, <0 va mas pronto (usado para pruebas de sincronización varias)
 
-// Deriva entre el reloj del Arduino y el del DFPlayer (partes por millon).
-// Se mira AL FINAL de la cuenta atras (los beeps rapidos / explosion):
-//   LED va TARDE respecto al sonido  -> sube el valor
-//   LED va ANTES que el sonido       -> bajalo (puede ser negativo)
-// Cada 25 ppm = 1 ms a los 40 s. Ej: LED 100 ms tarde al final -> prueba 2500.
+// Deriva entre el reloj del Arduino y el del DFPlayer (partes por millon)
 const long AJUSTE_RELOJ_PPM = 0;
 
-// Tiempos (ms desde que empieza a sonar 0008.mp3) medidos sobre el propio audio
-const unsigned long TIEMPO_BOMBA = 40050;   // inicio de la explosion
-const unsigned long T_GOLPE_FINAL = 39018;  // golpe final: LED fijo hasta la explosion
-const unsigned long DURACION_BEEP = 105;    // lo que dura cada beep (LED encendido)
+// Tiempos (en ms) desde que empieza a sonar 0008.mp3
+const unsigned long TIEMPO_BOMBA = 40050; // Inicio de la explosion
+const unsigned long T_GOLPE_FINAL = 39018; // Golpe final: LED fijo hasta la explosion
+const unsigned long DURACION_BEEP = 105; // Lo que dura cada beep (LED encendido)
 
-// Instante exacto de cada beep dentro de 0008.mp3 (90 beeps), medidos con el analisis
-// del audio (tono de 4240 Hz). Guardados en flash.
+// Instante exacto de cada beep dentro de 0008.mp3 (90 beeps), medidos con el analisis del audio
 const uint16_t BEEPS[] PROGMEM = {
   1011, 1975, 2938, 3879, 4796, 5690, 6572, 7420, 8256, 9080,
   9870, 10648, 11414, 12157, 12888, 13597, 14293, 14966, 15640, 16290,
@@ -97,26 +83,23 @@ const uint16_t BEEPS[] PROGMEM = {
 };
 const byte NUM_BEEPS = sizeof(BEEPS) / sizeof(BEEPS[0]);
 
-// ---- DURACIONES DE LOS SONIDOS (ms) ----
-const unsigned long DUR_DESACTIVADA = 3000;  // lo que dura 0004.mp3 (pon la duracion real)
-const unsigned long DUR_VICTORIA = 3000;     // lo que dura 0007.mp3 (pon la duracion real)
+// Duración de los sonidos (en ms)
+const unsigned long DUR_DESACTIVADA = 3000; // Lo que dura 0004.mp3
+const unsigned long DUR_VICTORIA = 3000; // Lo que dura 0007.mp3
 
-const unsigned long TIEMPO_DESACTIVACION = 12000;  // 12 s manteniendo la tecla
-const unsigned long TIEMPO_RESULTADO = 8000;       // tras explotar, tiempo hasta poder reiniciar
+const unsigned long TIEMPO_DESACTIVACION = 12000; // 12s manteniendo la tecla
+const unsigned long TIEMPO_RESULTADO = 8000; // Tras explotar, tiempo hasta poder reiniciar
 
 const unsigned long LED_FINAL = 1000;
 
-const unsigned long ANTIRREBOTE = 30;  // tras un cambio del interruptor se ignoran rebotes este tiempo
+const unsigned long ANTIRREBOTE = 30;  // Tras un cambio del interruptor se ignoran rebotes este tiempo
 
-// ---- ANIMACION DE DECODIFICACION ----
-const unsigned long REFRESCO_DECODIFICACION = 70;  // cada cuanto cambian los digitos aun sin descifrar
-const unsigned long PERIODO_PARPADEO = 200;        // ms de cada fase al parpadear tras desactivar
-const byte COL_CODIGO = 4;                         // columna donde empieza el codigo (7 digitos centrados en 16 columnas)
+// Animación de decodificación
+const unsigned long REFRESCO_DECODIFICACION = 70; // Cada cuanto cambian los digitos aun sin descifrar
+const unsigned long PERIODO_PARPADEO = 200; // ms de cada fase al parpadear tras desactivar
+const byte COL_CODIGO = 4; // Columna donde empieza el codigo (7 digitos centrados en 16 columnas)
 
-// --------------------------------
-// ESTADOS
-// --------------------------------
-
+// Estados de la bomba
 enum Estado {
   ESPERA,
   INTRODUCCION,
@@ -128,19 +111,17 @@ enum Estado {
 
 Estado estado = ESPERA;
 
-// --------------------------------
-// VARIABLES
-// --------------------------------
 
+// Variables
 char entrada[LONGITUD_CODIGO + 1];
 byte posicion = 0;
 
-unsigned long inicioAudio = 0;  // momento en que el audio 8 suena de verdad
-unsigned long pausaAcum = 0;    // ms que el audio 8 ha estado en pausa (por el sonido de desactivando)
+unsigned long inicioAudio = 0; // Momento en que el audio 8 suena de verdad
+unsigned long pausaAcum = 0; // ms que el audio 8 ha estado en pausa (por el sonido de desactivando)
 unsigned long inicioDesactivacion = 0;
 unsigned long tiempoFin = 0;
 
-byte indiceBeep = 0;  // siguiente beep de la tabla
+byte indiceBeep = 0; // Siguiente beep de la tabla
 unsigned long apagarLED = 0;
 bool ledEncendido = false;
 
@@ -149,7 +130,7 @@ int posicionAsterisco = 0;
 int direccionAsterisco = 1;
 bool pantallaIniciada = false;
 
-// animacion de decodificacion
+// Animacion de decodificacion
 byte digitosFijados = 0;
 byte fasePar = 0;  // 0 = codigo, 1 = asteriscos, 2 = en blanco
 unsigned long ultimoPar = 0;
@@ -157,22 +138,19 @@ unsigned long ultimaDecodificacion = 0;
 
 bool victoriaLanzada = false;
 
-byte volumenActual = 255;           // ultimo volumen enviado al DFPlayer
-unsigned long ultimoComandoDF = 0;  // cuando se mando el ultimo comando al DFPlayer
+byte volumenActual = 255; // Ultimo volumen enviado al DFPlayer
+unsigned long ultimoComandoDF = 0; // Cuando se mando el ultimo comando al DFPlayer
 
-// secuencia de sonido al desactivar (sin delay): 1 = falta stopAdvertise, 2 = falta play
+// Secuencia de sonido al desactivar (sin delay): 1 = falta stopAdvertise, 2 = falta play
 byte pasoFin = 0;
 unsigned long momentoPaso = 0;
 
-bool interruptorEncendido = false;  // estado ya filtrado (true = encendido)
+bool interruptorEncendido = false;  // Estado ya filtrado (true = encendido)
 unsigned long ultimoCambioLectura = 0;
 
-bool teclaDesactivarPulsada = false;  // la actualiza el listener del teclado
+bool teclaDesactivarPulsada = false;  // La actualiza el listener del teclado
 
-// --------------------------------
-// TECLADO: DETECTAR PULSAR / SOLTAR
-// --------------------------------
-
+// TECLADO: Detectar pulsar / Soltar
 void eventoTeclado(KeypadEvent tecla) {
 
   if (tecla != TECLA_DESACTIVAR) return;
@@ -189,29 +167,26 @@ void eventoTeclado(KeypadEvent tecla) {
   }
 }
 
-// --------------------------------
 // UTILIDADES
-// --------------------------------
-
 // true si ya se ha llegado a ese momento (seguro aunque millis() de la vuelta)
 bool llegado(unsigned long ahora, unsigned long momento) {
   return (long)(ahora - momento) >= 0;
 }
 
-// Envio DIRECTO de comandos al DFPlayer (trama de 10 bytes, sin pedir confirmacion).
-// La libreria espera la respuesta del modulo despues de cada comando; esto no espera nada.
-const unsigned long HUECO_DF = 40;  // minimo entre dos comandos seguidos
+// Envio DIRECTO de comandos al DFPlayer (trama de 10 bytes, sin pedir confirmacion)
+// La libreria espera la respuesta del modulo despues de cada comando; esto no espera nada
+const unsigned long HUECO_DF = 40; // Mínimo entre dos comandos seguidos
 
 void enviarDF(byte comando, int parametro, bool conAck = false) {
 
-  // Solo espera si el comando anterior fue hace menos de HUECO_DF ms.
-  // Un comando suelto (pulsar interruptor o tecla) sale SIN ninguna espera.
+  // Solo espera si el comando anterior fue hace menos de HUECO_DF ms
+  // Un comando suelto (pulsar interruptor o tecla) sale SIN ninguna espera
   unsigned long pasado = millis() - ultimoComandoDF;
   if (pasado < HUECO_DF) delay(HUECO_DF - pasado);
 
   byte alto = (parametro >> 8) & 0xFF;
   byte bajo = parametro & 0xFF;
-  byte feedback = conAck ? 0x01 : 0x00;  // 1 = el modulo responde cuando ha recibido el comando
+  byte feedback = conAck ? 0x01 : 0x00;  // 1 = El modulo responde cuando ha recibido el comando
   uint16_t suma = 0xFF + 0x06 + comando + feedback + alto + bajo;
   uint16_t checksum = 0 - suma;
 
@@ -221,14 +196,14 @@ void enviarDF(byte comando, int parametro, bool conAck = false) {
   };
 
   if (conAck) {
-    while (mp3Serial.available()) mp3Serial.read();  // limpia restos antiguos
+    while (mp3Serial.available()) mp3Serial.read(); // Limpia restos antiguos
   }
 
   mp3Serial.write(trama, 10);
 
   // Espera la respuesta del modulo (10 bytes, maximo 500 ms). Solo se usa al lanzar la
   // secuencia: el sonido ya esta en marcha, esto solo fija la referencia de tiempo
-  // para el LED, igual que hacia la libreria al esperar su confirmacion.
+  // para el LED, igual que hacia la libreria al esperar su confirmacion
   if (conAck) {
     unsigned long inicio = millis();
     byte recibidos = 0;
@@ -260,7 +235,7 @@ void dfStop() {
 }
 
 // Solo manda el comando si el volumen cambia. El DFPlayer necesita un respiro
-// entre comandos, asi que esto se llama POR ADELANTADO, nunca en el momento critico.
+// entre comandos, asi que esto se llama POR ADELANTADO, nunca en el momento critico
 void fijarVolumen(byte volumen) {
   if (volumen == volumenActual) return;
 
@@ -275,8 +250,7 @@ void reproducir(int pista, byte volumen, bool conAck = false) {
   dfReproducir(pista, conAck);
 }
 
-// El primer cambio se acepta AL INSTANTE (sin esperar); despues se ignoran los
-// rebotes durante ANTIRREBOTE ms y se vuelve a comprobar el estado real.
+// El primer cambio se acepta AL INSTANTE (sin esperar)
 void actualizarInterruptor(unsigned long ahora) {
   bool lectura = (digitalRead(INTERRUPTOR) == LOW);
 
@@ -286,10 +260,7 @@ void actualizarInterruptor(unsigned long ahora) {
   }
 }
 
-// --------------------------------
-// PANTALLA Y ESPERA
-// --------------------------------
-
+// Pantalla Y Espera
 void limpiarEntrada() {
   lcd.clear();
 
@@ -317,7 +288,7 @@ void volverAEspera() {
 void comenzarIntroduccion() {
   estado = INTRODUCCION;
 
-  // Lo PRIMERO es el sonido; la pantalla se prepara despues
+  // Lo PRIMERO es el sonido y la pantalla se prepara despues
   reproducir(SND_INTERRUPTOR, VOL_INTERRUPTOR);
 
   lcd.backlight();
@@ -325,15 +296,12 @@ void comenzarIntroduccion() {
   limpiarEntrada();
 }
 
-// --------------------------------
-// CUENTA ATRAS
-// --------------------------------
-
+// Cuenta atrás de la bomba
 void comenzarCuentaAtras() {
 
   estado = CUENTA_ATRAS;
 
-  teclaDesactivarPulsada = false;  // hay que volver a pulsar para desactivar
+  teclaDesactivarPulsada = false;  // Hay que volver a pulsar para desactivar
 
   // Con confirmacion: vuelve cuando el modulo ya ha recibido el comando, y de ahi se cuenta
   reproducir(SND_SECUENCIA, VOL_SECUENCIA, true);
@@ -347,7 +315,7 @@ void comenzarCuentaAtras() {
   digitalWrite(LED_ROJO, LOW);
   ledEncendido = false;
 
-  pantallaIniciada = false;  // la pantalla cambia cuando empieza a sonar
+  pantallaIniciada = false;  // La pantalla cambia cuando empieza a sonar
 }
 
 void actualizarAsterisco(unsigned long ahora) {
@@ -378,7 +346,7 @@ void actualizarAsterisco(unsigned long ahora) {
 
 void actualizarPantalla(unsigned long ahora, long t) {
 
-  if (t < 0) return;  // el audio todavia no suena
+  if (t < 0) return;  // El audio todavia no suena
 
   if (!pantallaIniciada) {
 
@@ -402,7 +370,7 @@ void actualizarPantalla(unsigned long ahora, long t) {
 // LED sincronizado con la tabla de beeps medida sobre 0008.mp3
 void actualizarLed(unsigned long ahora, long t) {
 
-  if (t < 0) return;  // el audio todavia no suena
+  if (t < 0) return;  // El audio todavia no suena
 
   // Golpe final del audio: LED fijo hasta la explosion
   if (t >= (long)T_GOLPE_FINAL + AJUSTE_LED) {
@@ -470,14 +438,8 @@ void ledTrasPantalla(unsigned long ahora, long t) {
   actualizarLed(ahora2, t + (long)(ahora2 - ahora));
 }
 
-// --------------------------------
 // ANIMACION DE DECODIFICACION
-// --------------------------------
-//
-//      7355608          <- los digitos cambian al azar y se van fijando uno a uno
-//                          (en el mismo sitio, centrados, que al introducir el codigo)
-//
-
+// 7355608 -> los digitos cambian al azar y se van fijando uno a uno (en el mismo sitio, centrados, que al introducir el codigo)
 void dibujarDecodificacion(unsigned long ahora) {
 
   // Si la pantalla aun no se habia iniciado (audio sin sonar), se prepara el asterisco
@@ -519,7 +481,7 @@ void actualizarDecodificacion(unsigned long ahora) {
     digitosFijados++;
   }
 
-  // Digitos aun sin descifrar: cambian al azar
+  // Digitos aun sin descifrar (cambian al azar)
   if (ahora - ultimaDecodificacion >= REFRESCO_DECODIFICACION) {
 
     ultimaDecodificacion = ahora;
@@ -548,10 +510,7 @@ void actualizarParpadeo(unsigned long ahora) {
   }
 }
 
-// --------------------------------
-// INTRODUCCION DEL CODIGO
-// --------------------------------
-
+// Introducción del código
 void leerCodigo() {
 
   char tecla = teclado.getKey();
@@ -592,28 +551,22 @@ void leerCodigo() {
 
       } else {
 
-        delay(300);  // se ve el codigo fallido un instante y se borra
+        delay(300); // Se ve el codigo fallido un instante y se borra
         limpiarEntrada();
       }
     }
   }
 }
 
-// --------------------------------
-// DESACTIVACION Y FINALES
-// --------------------------------
-
+// Desactivaación y Finales
 void comenzarDesactivacion(unsigned long ahora) {
 
   estado = DESACTIVANDO;
 
   inicioDesactivacion = ahora;
 
-  // LO PRIMERO: pausa la secuencia y suena el sonido de desactivacion
+  // En primer lugar, se pausa la secuencia y suena el sonido de desactivacion
   dfAdvertise(SND_DESACTIVANDO);
-
-  // El LED NO se toca: sigue parpadeando aunque se mantenga #.
-  // (El audio 8 queda en pausa dentro del DFPlayer; el reloj del audio se congela en el loop.)
 
   dibujarDecodificacion(ahora);
 
@@ -628,7 +581,7 @@ void cancelarDesactivacion(unsigned long ahora) {
   dfStopAdvertise();
 
   // El audio 8 estuvo en pausa todo el tiempo que se mantuvo #:
-  // se suma esa pausa para que el reloj del audio siga en su sitio...
+  // Luego, se suma esa pausa para que el reloj del audio siga en su sitio...
   pausaAcum += (ahora - inicioDesactivacion) + LATENCIA_REANUDAR;
 
   // ...y el LED vuelve a ir con lo que se oye (el LED libre pudo adelantarse durante la pausa)
@@ -637,7 +590,7 @@ void cancelarDesactivacion(unsigned long ahora) {
   digitalWrite(LED_ROJO, LOW);
   ledEncendido = false;
 
-  // Se borran solo los digitos; el asterisco sigue donde estaba
+  // Se borran solo los digitos (el asterisco sigue donde estaba)
   lcd.setCursor(COL_CODIGO, 0);
   lcd.print("       ");
 
@@ -655,7 +608,7 @@ void bombaDesactivada(unsigned long ahora) {
   ledEncendido = false;
 
   // Sonido de desactivada en 3 pasos escalonados (sin delay, ver loop):
-  // volumen ahora -> stopAdvertise -> play. El modulo necesita unos ms tras cada uno.
+  // volumen ahora -> stopAdvertise -> play. El modulo necesita unos ms tras cada uno
   fijarVolumen(VOL_FINAL);
   pasoFin = 1;
   momentoPaso = ahora + 60;
@@ -682,15 +635,12 @@ void bombaExplota(unsigned long ahora) {
   digitalWrite(LED_ROJO, HIGH);
   ledEncendido = true;
 
-  lcd.clear();  // pantalla en blanco al explotar
+  lcd.clear();  // Pantalla en blanco al explotar
 
   Serial.println("BOOM!");
 }
 
-// --------------------------------
-// SETUP
-// --------------------------------
-
+// Bloque setup
 void setup() {
 
   pinMode(LED_ROJO, OUTPUT);
@@ -698,21 +648,21 @@ void setup() {
 
   pinMode(INTERRUPTOR, INPUT_PULLUP);
 
-  randomSeed(analogRead(A0));  // para los digitos de la animacion
+  randomSeed(analogRead(A0)); // Para los digitos de la animacion
 
   teclado.addEventListener(eventoTeclado);
-  teclado.setDebounceTime(5);  // reaccion mas rapida al pulsar (por defecto 10 ms)
+  teclado.setDebounceTime(5); // Reaccion mas rapida al pulsar (por defecto 10 ms)
 
   Serial.begin(9600);
   mp3Serial.begin(9600);
 
   lcd.init();
-  Wire.setClock(400000);  // I2C rapido: cada escritura de pantalla bloquea menos y los beeps no se retrasan
+  Wire.setClock(400000); // I2C rapido: cada escritura de pantalla bloquea menos y los beeps no se retrasan
   lcd.clear();
-  lcd.noDisplay();  // pantalla apagada hasta encender el interruptor
+  lcd.noDisplay(); // Pantalla apagada hasta encender el interruptor
   lcd.noBacklight();
 
-  delay(1000);  // el DFPlayer tarda casi 1 s en arrancar
+  delay(1000); // El DFPlayer tarda casi 1s en arrancar
 
   if (!player.begin(mp3Serial)) {
 
@@ -732,17 +682,14 @@ void setup() {
 
   player.volume(VOL_INTERRUPTOR);
   volumenActual = VOL_INTERRUPTOR;
-}
+} // Fin del bloque setup
 
-// --------------------------------
-// LOOP
-// --------------------------------
-
+// Bloque loop
 void loop() {
 
   unsigned long ahora = millis();
 
-  while (mp3Serial.available()) mp3Serial.read();  // descarta avisos del DFPlayer
+  while (mp3Serial.available()) mp3Serial.read();  // Descarta avisos del DFPlayer
 
   actualizarInterruptor(ahora);
 
@@ -769,14 +716,13 @@ void loop() {
     case DESACTIVANDO:
       {
 
-        teclado.getKey();  // actualiza el estado de la tecla (el listener hace el resto)
+        teclado.getKey();  // Actualiza el estado de la tecla (el listener hace el resto)
 
-        // tLed: reloj que NUNCA se para (el LED sigue parpadeando aunque se mantenga #)
+        // tLed: el reloj que NUNCA se para (el LED sigue parpadeando aunque se mantenga #)
         long tBase = (long)(ahora - inicioAudio - pausaAcum);
         long tLed = escalar(tBase);
 
         // t: posicion REAL del audio 8. Mientras se mantiene #, el DFPlayer lo tiene en pausa
-        // (suena el aviso de desactivando), asi que este reloj se congela.
         long t = tLed;
         if (estado == DESACTIVANDO) t = escalar(tBase - (long)(ahora - inicioDesactivacion));
 
@@ -831,7 +777,7 @@ void loop() {
             momentoPaso = ahora + 120;
           } else if (pasoFin == 2 && llegado(ahora, momentoPaso)) {
             dfReproducir(SND_DESACTIVADA);
-            tiempoFin = ahora;  // los tiempos cuentan desde que empieza a sonar
+            tiempoFin = ahora;  // Los tiempos se cuentan desde que empieza a sonar
             pasoFin = 0;
           }
         }
@@ -851,11 +797,11 @@ void loop() {
                                  ? (DUR_DESACTIVADA + DUR_VICTORIA)
                                  : TIEMPO_RESULTADO;
 
-        // Cuando se apaga el interruptor, vuelve a quedar listo para otra partida
+        // Cuando se apaga el interruptor, vuelve a quedar listo para otra prueba de la secuencia
         if (ahora - tiempoFin >= espera && !interruptorEncendido) {
           volverAEspera();
         }
         break;
       }
   }
-}
+} // Fin del bloque loop
