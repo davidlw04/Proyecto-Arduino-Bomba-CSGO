@@ -138,7 +138,7 @@ El proyecto utiliza estas librerías de Arduino:
 Proyecto realizado por **davidlw04**.
 
 - Autor: David Lorente Wagner
-- Fecha: 14/12/2026
+- Fecha: 15/12/2026
 - Repositorio: [Proyecto Arduino CSGO](https://github.com/davidlw04/Proyecto-Arduino-Bomba-CSGO)
 
 ## Licencia
