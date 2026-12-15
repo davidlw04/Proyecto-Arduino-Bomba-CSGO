@@ -2,11 +2,13 @@
 
 ## Descripción
 
-Proyecto de Arduino UNO que utiliza un interruptor que activa todo el flujo del sistema, con un teclado matricial para introducir un código (para activar la bomba), una pantalla LCD 16x2 que muestra el código introducido y una vez el código introducido es correcto, hay una cuenta atrás hasta la explosión. Por otro lado, la bomba puede desactivarse mediante el teclado matricial. Además, se implementa un DFPlayer Mini para reproducir efectos de audio con un altavoz 3W 4Ω y un LED rojo que coordina los beeps de la bomba.
+Proyecto de Arduino UNO que utiliza un interruptor que activa todo el flujo del sistema, con un teclado matricial para introducir un código (para activar la bomba), una pantalla LCD 16x2 que muestra el código introducido y una vez el código introducido es correcto, hay una cuenta atrás hasta la explosión. Por otro lado, la bomba puede desactivarse mediante el teclado matricial. Además, se implementa un DFPlayer Mini para reproducir efectos de audio con un altavoz 3W 4Ω y un LED rojo que coordina los pitidos de la bomba.
 
 **⚠️ ATENCIÓN ⚠️**
 
 **Es una maqueta electrónica de simulación. No contiene explosivos, mecanismos pirotécnicos ni sistemas de activación reales.** Se trata únicamente de un proyecto educativo/de exhibición.
+
+**Los sonidos pertenecen a Valve Corporation y se incluyen únicamente con fines educativos y sin ánimo de lucro.** Este proyecto no está afiliado ni respaldado por Valve. Si eres titular de los derechos y quieres que se retiren, abre un _issue_ y se eliminarán sin problema.
 
 ## Funcionalidades
 
@@ -141,4 +143,4 @@ Proyecto realizado por **davidlw04**.
 
 ## Licencia
 
-Este proyecto se distribuye bajo la licencia MIT. Consulta el archivo [LICENSE](LICENSE).
+Este proyecto se distribuye bajo la licencia MIT, **excepto los archivos de audio**, que pertenecen a sus respectivos propietarios. Consulta el archivo [LICENSE](LICENSE).
