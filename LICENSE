@@ -14,4 +14,24 @@ copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Third-party content notice
+
+The MIT License above applies to the source code, documentation and hardware
+design files of this project (firmware, schematic and related files).
+
+It does NOT apply to the audio files in the media/audio directory. Those files
+are sound effects from Counter-Strike: Global Offensive (c) Valve Corporation.
+They were obtained from YouTube videos and third-party websites where they had
+been uploaded, and were trimmed for use in this project. Their original rights
+holders retain all rights to them. They are included for educational,
+non-commercial purposes only. This project is not affiliated with or endorsed
+by Valve. No license to those files is granted by this repository. If you are a
+rights holder and want them removed, open an issue.
